@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efsaneler Takımı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div id="feedback" class="feedback"></div>
+
+<div id="helperOverlay" class="helper-overlay">
+  <div class="helper-box">
+    <div id="helperFace" class="helper-face"></div>
+    <div id="helperName" class="helper-name"></div>
+    <p id="helperMessage"></p>
+    <button onclick="closeHelper()">TAMAM</button>
+  </div>
+</div>
+
+<div id="landing" class="screen active">
+  <div class="cinematic">
+    <p class="warning" id="landingWarning">OPERASYON BAŞLIYOR</p>
+    <h1 id="landingTitle">EFSANELER TAKIMI</h1>
+    <p id="landingText">İstanbul’da tarihi eserler tehlikede.<br>Terlik görünmezlik gücünü kullandı.<br>Efsaneler Takımı seni göreve çağırıyor.</p>
+    <div class="stats">
+      <div>🎮 Bu cihazda oynama: <span id="playCountLanding">0</span></div>
+      <div>🏆 En yüksek skor: <span id="bestScoreLanding">0</span></div>
+    </div>
+    <button onclick="go('intro')">GÖREVE BAŞLA</button>
+    <button class="dark-btn" onclick="showLeaderboardOnly()">ÖDÜL VE SIRALAMA</button>
+  </div>
+</div>
+
+<div id="intro" class="screen">
+  <div class="cinematic">
+    <p class="warning" id="introWarning">TERLİK’İN PLANI</p>
+    <h2 id="introTitle">Görünmez düşman harekete geçti.</h2>
+    <p id="introText">Sahte eserler yerleştirildi.<br>Kamyonlar yola çıkmak üzere.<br>Her karakterin kendi görevi, kendi gücü ve kendi sınavı var.</p>
+    <button onclick="go('character')">TAKIMA KATIL</button>
+    <button class="dark-btn" onclick="go('landing')">GERİ DÖN</button>
+  </div>
+</div>
+
+<div id="character" class="screen">
+  <h2>Karakterini Seç</h2>
+  <p>Her karakterin özel gücü ve özel soru havuzu var.</p>
+  <div id="characterGrid" class="grid"></div>
+</div>
+
+<div id="characterDetail" class="screen">
+  <div class="cinematic">
+    <div id="characterDetailContent"></div>
+    <button onclick="toggleCharacterInfo()">KARAKTERİ TANI</button>
+    <button onclick="startGame()">OYUNA DEVAM ET</button>
+    <button class="dark-btn" onclick="go('character')">GERİ DÖN</button>
+  </div>
+</div>
+
+<div id="game" class="screen">
+  <div class="topbar">
+    <div>⏱ <span id="time">20</span></div>
+    <div>⭐ <span id="score">0</span></div>
+  </div>
+  <div class="mission">
+    <p class="power" id="powerText"></p>
+    <h2 id="taskTitle"></h2>
+    <p id="taskDesc"></p>
+    <div id="helpArea"></div>
+    <div id="options" class="options"></div>
+  </div>
+</div>
+
+<div id="result" class="screen">
+  <div class="result-card">
+    <div class="badge" id="badge">🏆</div>
+    <h2 id="resultText"></h2>
+    <div id="charText"></div>
+    <p id="levelText"></p>
+    <p id="powerResult"></p>
+    <p id="finalScore"></p>
+
+    <input id="playerName" placeholder="Adını yaz, sıralamaya gir">
+    <button onclick="savePlayerScore()">SKORU KAYDET</button>
+
+    <div class="gift-panel">
+      <b>🎁 Ödül Paneli</b><br>
+      1. sıra: Sinema bileti<br>
+      2. sıra: İmzalı afiş<br>
+      3. sıra: Karakter kartı seti
+    </div>
+
+    <div class="stats">
+      <div>🎮 Toplam oynama: <span id="playCountResult">0</span></div>
+      <div>🏆 En yüksek skor: <span id="bestScoreResult">0</span></div>
+      <div>🐾 Son karakter: <span id="lastCharacterResult">-</span></div>
+    </div>
+
+    <div id="leaderboard" class="leaderboard"></div>
+
+    <button onclick="share()">PAYLAŞ</button>
+    <button onclick="restart()">TEKRAR OYNA</button>
+  </div>
+</div>
+
+<script src="script.js">
+</script>
+
+</body>
+</html>
